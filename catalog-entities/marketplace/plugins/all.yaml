@@ -84,3 +84,4 @@ spec:
     - ./ibm-apiconnect-backstage.yaml
     - ./mcp-tools.yaml
     - ./ai-model-catalog.yaml
+    - ./kuadrant.yaml

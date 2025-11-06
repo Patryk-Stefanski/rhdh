@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/redhat-developer/rhdh-plugins/refs/heads/main/workspaces/marketplace/json-schema/plugins.json
+apiVersion: extensions.backstage.io/v1alpha1
+kind: Plugin
+metadata:
+  name: kuadrant
+  namespace: custom
+  title: Kuadrant
+  annotations:
+    extensions.backstage.io/pre-installed: 'false'
+  links:
+    - title: Homepage
+      url: https://kuadrant.io
+    - title: Source Code
+      url: https://github.com/Kuadrant/kuadrant-backstage-plugin
+    - title: Documentation
+      url: https://github.com/Kuadrant/kuadrant-backstage-plugin#readme
+  tags:
+    - api-management
+    - kubernetes
+    - gateway-api
+  description: |
+    API access management using Kuadrant Gateway API primitives. Request API access, manage API keys, and configure rate limits.
+spec:
+  author: Kuadrant
+  support: community
+  lifecycle: active
+  publisher: Kuadrant
+
+  categories:
+    - API Management
+
+  highlights:
+    - Request API access with tiered plans (bronze, silver, gold)
+    - View and manage API keys
+    - Approve/reject API access requests
+    - Configure rate limits via PlanPolicy
+    - Sync API products from Kubernetes to Backstage catalog
+
+  description: |
+    Kuadrant Backstage plugins provide comprehensive API access management using Kuadrant Gateway API primitives.
+
+    ## Features
+
+    **For API consumers:**
+    - Request API access with tiered plans (bronze, silver, gold)
+    - View and manage API keys
+    - Track request status (pending, approved, rejected)
+
+    **For platform engineers:**
+    - Approve/reject API access requests
+    - Manage API products and plan tiers
+    - Configure rate limits via PlanPolicy
+
+    **For API owners:**
+    - Create API products with multiple plan tiers
+    - Define rate limits and quotas
+    - Sync API products from Kubernetes to Backstage catalog
+
+    ## Adding The Plugin To Red Hat Developer Hub
+
+    See the [Red Hat Developer Hub documentation](https://docs.redhat.com/en/documentation/red_hat_developer_hub)
+    for further instructions on how to add, enable, configure, and remove plugins in your instance.
+
+    ## Installation
+
+    This plugin requires both frontend and backend packages:
+
+    ```bash
+    # Install frontend plugin
+    yarn workspace app add @pstefans/plugin-kuadrant
+
+    # Install backend plugin
+    yarn workspace backend add @pstefans/plugin-kuadrant-backend
+    ```
+
+    ## Configuring The Plugin
+
+    The Kuadrant backend plugin integrates with your Kubernetes cluster to manage API products and access requests.
+    See the [source code repository](https://github.com/Kuadrant/kuadrant-backstage-plugin) for detailed configuration instructions.
+
+  packages:
+    - pstefans-plugin-kuadrant
+    - pstefans-plugin-kuadrant-backend

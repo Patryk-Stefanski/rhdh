@@ -1,0 +1,25 @@
+apiVersion: extensions.backstage.io/v1alpha1
+kind: Package
+metadata:
+  name: pstefans-plugin-kuadrant
+  namespace: custom
+  title: "@pstefans/plugin-kuadrant"
+  links:
+    - url: https://www.npmjs.com/package/@pstefans/plugin-kuadrant
+      title: NPM Package
+    - url: https://github.com/Kuadrant/kuadrant-backstage-plugin
+      title: Source Code
+  tags:
+    - api-management
+    - frontend
+spec:
+  packageName: "@pstefans/plugin-kuadrant"
+  version: 0.1.0
+  backstage:
+    role: frontend-plugin
+    supportedVersions: 1.35.0
+  author: Kuadrant
+  support: community
+  lifecycle: active
+  partOf:
+    - kuadrant

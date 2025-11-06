@@ -28,9 +28,9 @@ backend:
   # auth:
   #   keys:
   #     - secret: ${BACKEND_AUTH_SECRET}
-  baseUrl: http://localhost:7007
+  baseUrl: http://localhost:7008
   listen:
-    port: 7007
+    port: 7008
     # Uncomment the following host directive to bind to specific interfaces
     # host: 127.0.0.1
   csp:
@@ -142,17 +142,29 @@ scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
 
 catalog:
+  # Speed up the metadata refresh interval (when testing)
+  processingInterval: { seconds: 15 }
   import:
     entityFilename: catalog-info.yaml
     pullRequestBranchName: backstage-integration
   rules:
-    - allow: [Component, System, Group, Resource, Location, Template, API]
+    - allow: [Component, System, Group, Resource, Location, Template, API, Plugin, Package]
   locations:
     - type: url
       target: https://github.com/redhat-developer/rhdh/blob/main/catalog-entities/all.yaml
 
     - type: url
       target: https://github.com/redhat-developer/red-hat-developer-hub-software-templates/blob/main/templates.yaml
+
+    # Extensions Plugin marketplace catalog
+    - type: file
+      target: ./catalog-entities/marketplace/plugins/all.yaml
+      rules:
+        - allow: [Location, Plugin]
+    - type: file
+      target: ./catalog-entities/marketplace/packages/all.yaml
+      rules:
+        - allow: [Location, Package]
 
 # Plugin: PagerDuty
 pagerduty:
